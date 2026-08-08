@@ -1,4 +1,3 @@
-// Event listener.
 let gameBoardSelector = document.querySelector(".gameboard");
 gameBoardSelector.addEventListener('click', function(e){
     clickedCell(e);
@@ -23,10 +22,11 @@ let clickedCell = function(e){
             player = playerOne;
         }
         updateGameBoard(player, pickedElement);
-        roundCount += 1;
-        checkVictory();
         let alreadyPickedElement = document.querySelector('.alreadyPicked');
-        alreadyPickedElement.remove();
+        if(alreadyPickedElement != null){
+            alreadyPickedElement.remove();
+        }
+        roundCount += 1;
         checkVictory();
     }
 
@@ -46,10 +46,9 @@ let clickedCell = function(e){
         gameTitle.append(alreadyPickedMessage);
     }
 
-} // Update gameboard array now, as it properly shows alternating x's and o's. Call checkvictory to check victory after former complete. 
-  // A call to update gameboard with player object and a class property should do the trick for updating gameboard.
+} 
+
 let roundCount = 1;
-// Make gameboard a IIFE so another instance cannot be made.
 let gameBoard = (function(){
     const gameBoardArray = []
     for(let i = 1; i < 4; i++){
@@ -153,7 +152,7 @@ let displayObject = {
                     selectedElement.textContent = entry[1];
                 }
 
-            });
+            }); 
        });
     },
 };
@@ -192,6 +191,7 @@ let checkVictory = function(){
 
         if(res === true){
             alert("Tie! reseting gameboard...");
+            roundCount = 1;
             regenerateGameBoard();
         }
     }
@@ -202,6 +202,7 @@ let checkVictory = function(){
         console.log(player.getPlayerScore());
         alert(player.victory());
         alert(player.getPlayerScore());
+        roundCount = 1;
         regenerateGameBoard();
     }
     gameBoard.gameBoardArray.forEach(gameBoardRow => {
@@ -234,8 +235,10 @@ let regenerateGameBoard = function(){
         });
     });
     //playerChoice({playerOne, playerTwo});
-    let gameBoardElements = document.querySelectorAll("div"); // loop through with a foreach to remove.
-    console.log(gameBoardElements);
+    let gameBoardElement = document.querySelector(".gameboard");
+    for(const child of gameBoardElement.children){
+        child.textContent = "";
+    }
 }
 
 let startGame = (function(){
