@@ -1,7 +1,56 @@
-// Make gameboard a IIFE so another instance cannot be made.
+let gameBoardSelector = document.querySelector(".gameboard");
+gameBoardSelector.addEventListener('click', function(e){
+    clickedCell(e);
+});
+
+let isEven = function(round){
+    console.log("entered iseven")
+    console.log(roundCount)
+    if(roundCount % 2 === 0){
+        return true;
+    } else {
+        return false;
+    }
+}
+
+let clickedCell = function(e){
+
+    let updateClickedCell = function(player, pickedElement){
+        if(player.getSymbol() === "o"){
+            player = playerTwo;
+        } else {
+            player = playerOne;
+        }
+        updateGameBoard(player, pickedElement);
+        let alreadyPickedElement = document.querySelector('.alreadyPicked');
+        if(alreadyPickedElement != null){
+            alreadyPickedElement.remove();
+        }
+        roundCount += 1;
+        checkVictory();
+    }
+
+    if(e.target.textContent === "" && isEven(roundCount)){
+        e.target.textContent = "o";
+        let pickedElement = e.target.className.slice(-2).split('').reverse().join("");
+        updateClickedCell(playerTwo, pickedElement);
+    } else if(e.target.textContent === ""){
+        e.target.textContent = "x";
+        let pickedElement = e.target.className.slice(-2).split('').reverse().join("");
+        updateClickedCell(playerOne, pickedElement);
+    } else {
+        let gameTitle = document.querySelector("h1");
+        let alreadyPickedMessage = document.createElement('p');
+        alreadyPickedMessage.classList.add("alreadyPicked");
+        alreadyPickedMessage.textContent = "Already picked!";
+        gameTitle.append(alreadyPickedMessage);
+    }
+
+} 
+
+let roundCount = 1;
 let gameBoard = (function(){
     const gameBoardArray = []
-
     for(let i = 1; i < 4; i++){
         gameBoardArray.push({row: i, a:"", b:"", c: ""});
     }
@@ -103,7 +152,7 @@ let displayObject = {
                     selectedElement.textContent = entry[1];
                 }
 
-            });
+            }); 
        });
     },
 };
@@ -142,6 +191,7 @@ let checkVictory = function(){
 
         if(res === true){
             alert("Tie! reseting gameboard...");
+            roundCount = 1;
             regenerateGameBoard();
         }
     }
@@ -150,6 +200,9 @@ let checkVictory = function(){
         player.increasePlayerPoints();
         console.log(player.victory());
         console.log(player.getPlayerScore());
+        alert(player.victory());
+        alert(player.getPlayerScore());
+        roundCount = 1;
         regenerateGameBoard();
     }
     gameBoard.gameBoardArray.forEach(gameBoardRow => {
@@ -181,7 +234,11 @@ let regenerateGameBoard = function(){
             object[key] = "";
         });
     });
-    playerChoice({playerOne, playerTwo});
+    //playerChoice({playerOne, playerTwo});
+    let gameBoardElement = document.querySelector(".gameboard");
+    for(const child of gameBoardElement.children){
+        child.textContent = "";
+    }
 }
 
 let startGame = (function(){
@@ -189,5 +246,5 @@ let startGame = (function(){
     console.log("Welcome to Tic Tac Toe!")
     console.log(`${playerOne.getPlayerName()} Symbol: ${playerOne.getSymbol()}`);
     console.log(`${playerTwo.getPlayerName()} Symbol: ${playerTwo.getSymbol()}`);
-    playerChoice({playerOne, playerTwo});
+    //playerChoice({playerOne, playerTwo});
 }());
