@@ -110,9 +110,33 @@ const playerFactory = function(name) {
     }
 }
 
-let playerOne = playerFactory("Bobby");
-let playerTwo = playerFactory("ybboB");
+let playerOneSubmitButton = document.getElementById("player-one-button");
+let playerTwoSubmitButton = document.getElementById("player-two-button");
+let startGameButton = document.getElementById("start-game");
 
+playerOneSubmitButton.addEventListener('click', function(e){
+    let playerOneName = document.getElementById("playeronename").value;
+    let playerOneDisplayName = document.querySelector('.playerOne');
+    let playerOnePlaceholder = document.querySelector('.playerOnePlaceholder');
+    playerOnePlaceholder.textContent = playerOneName;    
+    playerOneDisplayName.textContent += playerOneName;
+    console.log(playerOneName);
+    playerOne = playerFactory(playerOneName);
+});
+
+playerTwoSubmitButton.addEventListener('click', function(e){
+    let playerTwoName = document.getElementById("playertwoname").value;
+    let playerTwoDisplayName = document.querySelector('.playerTwo');
+    let playerTwoPlaceholder = document.querySelector('.playerTwoPlaceholder');
+    playerTwoPlaceholder.textContent = playerTwoName;    
+    playerTwoDisplayName.textContent += playerTwoName;
+    console.log(playerTwoName);
+    playerTwo = playerFactory(playerTwoName);
+});
+
+startGameButton.addEventListener('click', function(e){
+    startGame(playerOne, playerTwo);
+});
 
 let playerChoice = function(playerObjects){
     if(Object.keys(playerObjects).length === 1){
@@ -213,7 +237,6 @@ let checkVictory = function(){
         player.increasePlayerPoints();
         console.log(player.victory());
         console.log(player.getPlayerScore());
-        // alert blocks, plus we need gamestats on page so put them there.
         
         roundCount = 1;
         setTimeout(() => {
@@ -257,10 +280,10 @@ let regenerateGameBoard = function(){
     }
 }
 
-let startGame = (function(){
+let startGame = function(playerOne, playerTwo){
     [playerOne.symbol, playerTwo.symbol] = [playerOne.setSymbol("x"), playerTwo.setSymbol("o")];
     console.log("Welcome to Tic Tac Toe!")
     console.log(`${playerOne.getPlayerName()} Symbol: ${playerOne.getSymbol()}`);
     console.log(`${playerTwo.getPlayerName()} Symbol: ${playerTwo.getSymbol()}`);
     //playerChoice({playerOne, playerTwo});
-}());
+};
