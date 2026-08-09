@@ -190,9 +190,22 @@ let checkVictory = function(){
         });
 
         if(res === true){
-            alert("Tie! reseting gameboard...");
+            // Alter the state of our popup here.
+            let gameTitle = document.querySelector("h1");
+            let isTieElement = document.createElement("h3");
+            isTieElement.classList.add("isTieMessage");
+            isTieElement.textContent = "Tie!";
+            gameTitle.append(isTieElement);
+            console.log("tie");
+
             roundCount = 1;
-            regenerateGameBoard();
+            setTimeout(() => {
+                regenerateGameBoard();
+                let isTieElement = document.querySelector(".isTieMessage");
+                 if(isTieElement != null){
+                    isTieElement.remove();
+                }
+            }, 2000)
         }
     }
 
@@ -200,10 +213,13 @@ let checkVictory = function(){
         player.increasePlayerPoints();
         console.log(player.victory());
         console.log(player.getPlayerScore());
-        alert(player.victory());
-        alert(player.getPlayerScore());
+        // alert blocks, plus we need gamestats on page so put them there.
+        
         roundCount = 1;
-        regenerateGameBoard();
+        setTimeout(() => {
+            regenerateGameBoard();
+        }, 1000);
+        
     }
     gameBoard.gameBoardArray.forEach(gameBoardRow => {
         let getRowSymbols = Object.values(gameBoardRow).slice(1);
