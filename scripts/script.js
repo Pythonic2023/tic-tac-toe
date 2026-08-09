@@ -113,6 +113,7 @@ const playerFactory = function(name) {
 let playerOne = playerFactory("Bobby");
 let playerTwo = playerFactory("ybboB");
 
+
 let playerChoice = function(playerObjects){
     if(Object.keys(playerObjects).length === 1){
         playerRetryMove(playerObjects);
@@ -190,7 +191,6 @@ let checkVictory = function(){
         });
 
         if(res === true){
-            // Alter the state of our popup here.
             let gameTitle = document.querySelector("h1");
             let isTieElement = document.createElement("h3");
             isTieElement.classList.add("isTieMessage");

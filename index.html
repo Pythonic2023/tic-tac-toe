@@ -8,17 +8,44 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <h1>Tic Tac Toe</h1>
-    <div class="gameboard">
-        <div class="row1 cella a1"></div>
-        <div class="row1 cellb b1"></div>
-        <div class="row1 cellc c1"></div>
-        <div class="row2 cella a2"></div>
-        <div class="row2 cellb b2"></div>
-        <div class="row2 cellc c2"></div>
-        <div class="row3 cella a3"></div>
-        <div class="row3 cellb b3"></div>
-        <div class="row3 cellc c3"></div>
+    <div class="player-one-div">
+        <p class="playerOne">Player One:</p>
+        <p class="playerOnePoints">Player Points:</p>
+    </div>
+
+    <div class="game-area">
+        <h1>Tic Tac Toe</h1>
+        <div class="gameboard">
+            <div class="row1 cella a1"></div>
+            <div class="row1 cellb b1"></div>
+            <div class="row1 cellc c1"></div>
+            <div class="row2 cella a2"></div>
+            <div class="row2 cellb b2"></div>
+            <div class="row2 cellc c2"></div>
+            <div class="row3 cella a3"></div>
+            <div class="row3 cellb b3"></div>
+            <div class="row3 cellc c3"></div>
+        </div>
+    </div>
+
+    <div class="player-two-div">
+        <p class="playerTwo">Player Two:</p>
+        <p class="playerTwoPoints">Player Points:</p>
+    </div>
+    <div class="player-name-div">
+        <label for="playeronename">Player One</label>
+        <input type="text" name="playeronename" id="playeronename" placeholder="Player One username">
+        <button id="player-one-button">&#10003</button>
+    </div>
+    
+    <div>
+        <h1>Game On!</h1>
+    </div>
+
+    <div class="player-name-div">
+        <label for="playertwoname">Player Two</label>
+        <input type="text" name="playertwoname" id="playertwoname" placeholder="Player Two username">
+        <button id="player-two-button">&#10003</button>
     </div>
 </body>
 </html>
