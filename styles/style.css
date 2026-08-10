@@ -3,7 +3,6 @@
 }
 
 body {
-    overflow: hidden;
     margin: 0;
     display: grid;
     gap: 1rem;
@@ -53,4 +52,19 @@ body {
 
  #player-one-button, #player-two-button {
     margin-left: 0.5rem;
+ }
+
+ .versus-section {
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    gap: 3rem;
+ }
+
+ #start-game {
+    background-color: green;
+ }
+
+ #end-game {
+    background-color: red;
  }

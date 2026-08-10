@@ -27,7 +27,7 @@ let clickedCell = function(e){
             alreadyPickedElement.remove();
         }
         roundCount += 1;
-        checkVictory();
+        //checkVictory(); TESTING
     }
 
     if(e.target.textContent === "" && isEven(roundCount)){
@@ -72,7 +72,7 @@ const playerFactory = function(name) {
     }
 
     let getPlayerScore = function(){
-        return `Player Score: ${score}`;
+        return ` ${score}`;
     }
 
     let playerMove = function() {
@@ -110,9 +110,33 @@ const playerFactory = function(name) {
     }
 }
 
-let playerOne = playerFactory("Bobby");
-let playerTwo = playerFactory("ybboB");
+let playerOneSubmitButton = document.getElementById("player-one-button");
+let playerTwoSubmitButton = document.getElementById("player-two-button");
+let startGameButton = document.getElementById("start-game");
 
+playerOneSubmitButton.addEventListener('click', function(e){
+    let playerOneName = document.getElementById("playeronename").value;
+    let playerOneDisplayName = document.querySelector('.playerOne');
+    let playerOnePlaceholder = document.querySelector('.playerOnePlaceholder');
+    playerOnePlaceholder.textContent = playerOneName;    
+    playerOneDisplayName.textContent += playerOneName;
+    console.log(playerOneName);
+    playerOne = playerFactory(playerOneName);
+});
+
+playerTwoSubmitButton.addEventListener('click', function(e){
+    let playerTwoName = document.getElementById("playertwoname").value;
+    let playerTwoDisplayName = document.querySelector('.playerTwo');
+    let playerTwoPlaceholder = document.querySelector('.playerTwoPlaceholder');
+    playerTwoPlaceholder.textContent = playerTwoName;    
+    playerTwoDisplayName.textContent += playerTwoName;
+    console.log(playerTwoName);
+    playerTwo = playerFactory(playerTwoName);
+});
+
+startGameButton.addEventListener('click', function(e){
+    startGame(playerOne, playerTwo);
+});
 
 let playerChoice = function(playerObjects){
     if(Object.keys(playerObjects).length === 1){
@@ -173,6 +197,7 @@ let updateGameBoard = function(player, playerMove){
             playerRetryMove({playerTwo});
         }
     }
+    checkVictory();
 }
 
 let continueGame = function(newRound, player){
@@ -182,7 +207,8 @@ let continueGame = function(newRound, player){
     }, 2000);
 }
 
-let checkVictory = function(){    
+let checkVictory = function(){
+    let winner = false;
 
     let isTie = function(){
         let res = gameBoard.gameBoardArray.every(entry => {
@@ -197,8 +223,7 @@ let checkVictory = function(){
             isTieElement.textContent = "Tie!";
             gameTitle.append(isTieElement);
             console.log("tie");
-
-            roundCount = 1;
+            roundCount += 1;
             setTimeout(() => {
                 regenerateGameBoard();
                 let isTieElement = document.querySelector(".isTieMessage");
@@ -211,11 +236,17 @@ let checkVictory = function(){
 
     let gameWinner = function(player){
         player.increasePlayerPoints();
+        if(player.getSymbol() === "o"){
+            let playerTwoPointsElement = document.querySelector(".playerTwoPoints");
+            playerTwoPointsElement.textContent = `Player Points: ${player.getPlayerScore()}`;
+        } else {
+            let playerOnePointsElement = document.querySelector(".playerOnePoints");
+            playerOnePointsElement.textContent = `Player Points: ${player.getPlayerScore()}`;
+        }
         console.log(player.victory());
         console.log(player.getPlayerScore());
-        // alert blocks, plus we need gamestats on page so put them there.
         
-        roundCount = 1;
+        roundCount += 1;
         setTimeout(() => {
             regenerateGameBoard();
         }, 1000);
@@ -224,8 +255,10 @@ let checkVictory = function(){
     gameBoard.gameBoardArray.forEach(gameBoardRow => {
         let getRowSymbols = Object.values(gameBoardRow).slice(1);
         if(getRowSymbols.every(entry => entry === playerOne.getSymbol())){
+            winner = true;
            gameWinner(playerOne);
         } else if(getRowSymbols.every(entry => entry === playerTwo.getSymbol())){
+            winner = true;
             gameWinner(playerTwo);
         }
     });
@@ -234,13 +267,18 @@ let checkVictory = function(){
         let playerOneColumnCheck = gameBoard.gameBoardArray.every(object => object[key] === playerOne.getSymbol());
         let playerTwoColumnCheck = gameBoard.gameBoardArray.every(object => object[key] === playerTwo.getSymbol());
         if(playerOneColumnCheck === true){
+            winner = true;
             gameWinner(playerOne);
         } else if(playerTwoColumnCheck === true){
+            winner = true;
             gameWinner(playerTwo);
         }
     });
 
-    isTie();
+    if(winner === false){
+        isTie();
+    }
+
 }
 
 let regenerateGameBoard = function(){
@@ -257,10 +295,10 @@ let regenerateGameBoard = function(){
     }
 }
 
-let startGame = (function(){
+let startGame = function(playerOne, playerTwo){
     [playerOne.symbol, playerTwo.symbol] = [playerOne.setSymbol("x"), playerTwo.setSymbol("o")];
     console.log("Welcome to Tic Tac Toe!")
     console.log(`${playerOne.getPlayerName()} Symbol: ${playerOne.getSymbol()}`);
     console.log(`${playerTwo.getPlayerName()} Symbol: ${playerTwo.getSymbol()}`);
     //playerChoice({playerOne, playerTwo});
-}());
+};
