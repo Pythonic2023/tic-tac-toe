@@ -252,6 +252,8 @@ let checkVictory = function(){
         }, 1000);
         
     }
+
+    // Check rows 
     gameBoard.gameBoardArray.forEach(gameBoardRow => {
         let getRowSymbols = Object.values(gameBoardRow).slice(1);
         if(getRowSymbols.every(entry => entry === playerOne.getSymbol())){
@@ -262,6 +264,8 @@ let checkVictory = function(){
             gameWinner(playerTwo);
         }
     });
+
+    // Check Columns
     let columnKey = ["a", "b", "c"];
     columnKey.forEach(key => {
         let playerOneColumnCheck = gameBoard.gameBoardArray.every(object => object[key] === playerOne.getSymbol());
@@ -274,6 +278,29 @@ let checkVictory = function(){
             gameWinner(playerTwo);
         }
     });
+
+    // Check Cross Pattern
+    let crossResult = gameBoard.gameBoardArray.map(object => {
+        if(object.row === 1 && object.a != ""){
+            return (object.a) === "x" || "o" ? true : false;
+        } else if(object.row === 2 && object.b != "") {
+            return (object.b) === "x" || "o" ? true : false;
+        } else if(object.row === 3 && object.c != ""){
+            return (object.c) === "x" || "o" ? true : false;
+        }
+    });
+    
+    let checkCross = function(crossResult){
+        if(crossResult.every((value) => value === true)){
+            if(gameBoard.gameBoardArray[0].a === "x"){
+                gameWinner(playerOne);
+            } else {
+                gameWinner(playerTwo);
+            }
+        }
+    }
+
+    checkCross(crossResult);
 
     if(winner === false){
         isTie();
