@@ -246,7 +246,7 @@ let checkVictory = function(){
         console.log(player.victory());
         console.log(player.getPlayerScore());
         
-        roundCount += 1;
+        roundCount += 1; // Leading to possible bug.
         setTimeout(() => {
             regenerateGameBoard();
         }, 1000);
@@ -280,27 +280,26 @@ let checkVictory = function(){
     });
 
     // Check Cross Pattern
-    let crossResult = gameBoard.gameBoardArray.map(object => {
-        if(object.row === 1 && object.a != ""){
-            return (object.a) === "x" || "o" ? true : false;
-        } else if(object.row === 2 && object.b != "") {
-            return (object.b) === "x" || "o" ? true : false;
-        } else if(object.row === 3 && object.c != ""){
-            return (object.c) === "x" || "o" ? true : false;
-        }
-    });
-    
-    let checkCross = function(crossResult){
-        if(crossResult.every((value) => value === true)){
-            if(gameBoard.gameBoardArray[0].a === "x"){
-                gameWinner(playerOne);
-            } else {
-                gameWinner(playerTwo);
-            }
+    // I need to check each row for a matching cell in a cross \ / pattern like that. Each should contain all the same symbols.
+
+    let checkIsCross = function(){
+        let [objectOne, objectTwo, objectThree] = gameBoard.gameBoardArray;
+        let isLeftCrossX = objectOne.a === "x" && objectTwo.b === "x" && objectThree.c === "x";
+        let isLeftCrossO = objectOne.a === "o" && objectTwo.b === "o" && objectThree.c === "o";
+        let isRightCrossX = objectOne.c === "x" && objectTwo.b === "x" && objectThree.a === "x";
+        let isRightCrossO = objectOne.c === "o" && objectTwo.b === "o" && objectThree.a === "o";
+
+        if(isLeftCrossX | isRightCrossX){
+            gameWinner(playerOne);
+        } else if(isLeftCrossO | isRightCrossO){
+            gameWinner(playerTwo);
         }
     }
 
-    checkCross(crossResult);
+    checkIsCross();
+    
+
+
 
     if(winner === false){
         isTie();
