@@ -220,6 +220,8 @@ let checkVictory = function(){
         });
 
         if(res === true){
+            winner = false;
+            roundCount -= 1;
             let gameTitle = document.querySelector("h1");
             let isTieElement = document.createElement("h3");
             isTieElement.classList.add("isTieMessage");
@@ -282,9 +284,6 @@ let checkVictory = function(){
         }
     });
 
-    // Check Cross Pattern
-    // I need to check each row for a matching cell in a cross \ / pattern like that. Each should contain all the same symbols.
-
     let checkIsCross = function(){
         let [objectOne, objectTwo, objectThree] = gameBoard.gameBoardArray;
         let isLeftCrossX = objectOne.a === "x" && objectTwo.b === "x" && objectThree.c === "x";
@@ -293,18 +292,16 @@ let checkVictory = function(){
         let isRightCrossO = objectOne.c === "o" && objectTwo.b === "o" && objectThree.a === "o";
 
         if(isLeftCrossX | isRightCrossX){
+            winner = true;
             gameWinner(playerOne);
         } else if(isLeftCrossO | isRightCrossO){
+            winner = true;
             gameWinner(playerTwo);
         }
-        winner = true;
     }
 
     checkIsCross();
     
-
-
-
     if(winner === false){
         isTie();
     }
