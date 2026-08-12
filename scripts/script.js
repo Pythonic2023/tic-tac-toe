@@ -5,7 +5,6 @@ gameBoardSelector.addEventListener('click', function(e){
 
 let isEven = function(round){
     console.log("entered iseven")
-    console.log(roundCount)
     if(roundCount % 2 === 0){
         return true;
     } else {
@@ -18,15 +17,16 @@ let clickedCell = function(e){
     let updateClickedCell = function(player, pickedElement){
         if(player.getSymbol() === "o"){
             player = playerTwo;
+            roundCount += 1;
         } else {
             player = playerOne;
+            roundCount += 1;
         }
         updateGameBoard(player, pickedElement);
         let alreadyPickedElement = document.querySelector('.alreadyPicked');
         if(alreadyPickedElement != null){
             alreadyPickedElement.remove();
         }
-        roundCount += 1;
         //checkVictory(); TESTING
     }
 
@@ -197,8 +197,11 @@ let updateGameBoard = function(player, playerMove){
             playerRetryMove({playerTwo});
         }
     }
+
     checkVictory();
 }
+
+
 
 let continueGame = function(newRound, player){
     checkVictory();
@@ -223,7 +226,6 @@ let checkVictory = function(){
             isTieElement.textContent = "Tie!";
             gameTitle.append(isTieElement);
             console.log("tie");
-            roundCount += 1;
             setTimeout(() => {
                 regenerateGameBoard();
                 let isTieElement = document.querySelector(".isTieMessage");
@@ -235,6 +237,7 @@ let checkVictory = function(){
     }
 
     let gameWinner = function(player){
+        roundCount = 1;
         player.increasePlayerPoints();
         if(player.getSymbol() === "o"){
             let playerTwoPointsElement = document.querySelector(".playerTwoPoints");
@@ -242,16 +245,18 @@ let checkVictory = function(){
         } else {
             let playerOnePointsElement = document.querySelector(".playerOnePoints");
             playerOnePointsElement.textContent = `Player Points: ${player.getPlayerScore()}`;
+            
         }
         console.log(player.victory());
         console.log(player.getPlayerScore());
         
-        roundCount += 1;
         setTimeout(() => {
             regenerateGameBoard();
         }, 1000);
         
     }
+
+    // Check rows 
     gameBoard.gameBoardArray.forEach(gameBoardRow => {
         let getRowSymbols = Object.values(gameBoardRow).slice(1);
         if(getRowSymbols.every(entry => entry === playerOne.getSymbol())){
@@ -262,6 +267,8 @@ let checkVictory = function(){
             gameWinner(playerTwo);
         }
     });
+
+    // Check Columns
     let columnKey = ["a", "b", "c"];
     columnKey.forEach(key => {
         let playerOneColumnCheck = gameBoard.gameBoardArray.every(object => object[key] === playerOne.getSymbol());
@@ -274,6 +281,29 @@ let checkVictory = function(){
             gameWinner(playerTwo);
         }
     });
+
+    // Check Cross Pattern
+    // I need to check each row for a matching cell in a cross \ / pattern like that. Each should contain all the same symbols.
+
+    let checkIsCross = function(){
+        let [objectOne, objectTwo, objectThree] = gameBoard.gameBoardArray;
+        let isLeftCrossX = objectOne.a === "x" && objectTwo.b === "x" && objectThree.c === "x";
+        let isLeftCrossO = objectOne.a === "o" && objectTwo.b === "o" && objectThree.c === "o";
+        let isRightCrossX = objectOne.c === "x" && objectTwo.b === "x" && objectThree.a === "x";
+        let isRightCrossO = objectOne.c === "o" && objectTwo.b === "o" && objectThree.a === "o";
+
+        if(isLeftCrossX | isRightCrossX){
+            gameWinner(playerOne);
+        } else if(isLeftCrossO | isRightCrossO){
+            gameWinner(playerTwo);
+        }
+        winner = true;
+    }
+
+    checkIsCross();
+    
+
+
 
     if(winner === false){
         isTie();
