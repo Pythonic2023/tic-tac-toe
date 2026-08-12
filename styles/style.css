@@ -3,6 +3,7 @@
 }
 
 body {
+   overflow: hidden;
     margin: 0;
     display: grid;
     gap: 1rem;
@@ -21,12 +22,14 @@ body {
     padding: 5px;
     grid-template-rows: repeat(3, minmax(10px, 400px));
     grid-template-columns: repeat(3, minmax(10px, 400px));
+    background: linear-gradient(to right, green, red);
 }
 
  .cella,.cellb, .cellc {
     border: 1px solid black;
     font-size: 8rem;
     text-align: center;
+    background-color: white;
  }
 
  .game-area {
@@ -62,9 +65,27 @@ body {
  }
 
  #start-game {
-    background-color: green;
+    background-color: lightgray;
  }
 
  #end-game {
-    background-color: red;
+    background-color: lightgray;
+ }
+
+ #start-game:hover {
+   background-color: rgb(130, 252, 0);
+ }
+
+ #end-game:hover {
+   background-color: rgb(255, 71, 25);
+ }
+
+ p, label, h1 {
+   font-family: "Roboto", sans-serif;
+ }
+
+ #start-game, #end-game {
+   border: transparent;
+   border-radius: 1rem;
+   padding: 0.5rem 1.5rem 0.5rem 1.5rem;
  }
