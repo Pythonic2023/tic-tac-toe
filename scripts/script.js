@@ -5,7 +5,6 @@ gameBoardSelector.addEventListener('click', function(e){
 
 let isEven = function(round){
     console.log("entered iseven")
-    console.log(roundCount)
     if(roundCount % 2 === 0){
         return true;
     } else {
@@ -18,15 +17,16 @@ let clickedCell = function(e){
     let updateClickedCell = function(player, pickedElement){
         if(player.getSymbol() === "o"){
             player = playerTwo;
+            roundCount += 1;
         } else {
             player = playerOne;
+            roundCount += 1;
         }
         updateGameBoard(player, pickedElement);
         let alreadyPickedElement = document.querySelector('.alreadyPicked');
         if(alreadyPickedElement != null){
             alreadyPickedElement.remove();
         }
-        roundCount += 1;
         //checkVictory(); TESTING
     }
 
@@ -197,8 +197,11 @@ let updateGameBoard = function(player, playerMove){
             playerRetryMove({playerTwo});
         }
     }
+
     checkVictory();
 }
+
+
 
 let continueGame = function(newRound, player){
     checkVictory();
@@ -223,7 +226,6 @@ let checkVictory = function(){
             isTieElement.textContent = "Tie!";
             gameTitle.append(isTieElement);
             console.log("tie");
-            roundCount += 1;
             setTimeout(() => {
                 regenerateGameBoard();
                 let isTieElement = document.querySelector(".isTieMessage");
@@ -235,6 +237,7 @@ let checkVictory = function(){
     }
 
     let gameWinner = function(player){
+        roundCount = 1;
         player.increasePlayerPoints();
         if(player.getSymbol() === "o"){
             let playerTwoPointsElement = document.querySelector(".playerTwoPoints");
@@ -242,11 +245,11 @@ let checkVictory = function(){
         } else {
             let playerOnePointsElement = document.querySelector(".playerOnePoints");
             playerOnePointsElement.textContent = `Player Points: ${player.getPlayerScore()}`;
+            
         }
         console.log(player.victory());
         console.log(player.getPlayerScore());
         
-        roundCount += 1; // Leading to possible bug.
         setTimeout(() => {
             regenerateGameBoard();
         }, 1000);
@@ -294,6 +297,7 @@ let checkVictory = function(){
         } else if(isLeftCrossO | isRightCrossO){
             gameWinner(playerTwo);
         }
+        winner = true;
     }
 
     checkIsCross();
