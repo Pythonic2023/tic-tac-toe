@@ -27,7 +27,6 @@ let clickedCell = function(e){
         if(alreadyPickedElement != null){
             alreadyPickedElement.remove();
         }
-        //checkVictory(); TESTING
     }
 
     if(e.target.textContent === "" && isEven(roundCount)){
@@ -61,7 +60,6 @@ let gameBoard = (function(){
 const playerFactory = function(name) {
     let score = 0;
     let symbol = ""
-    let playerID = crypto.randomUUID();
 
     let getPlayerName = function(){
         return `Player name: ${name}`;
@@ -98,6 +96,10 @@ const playerFactory = function(name) {
         return symbol;
     }
 
+    let resetPoints = function(){
+        score = 0;
+    }
+
     return {
         getPlayerName,
         increasePlayerPoints,
@@ -107,6 +109,7 @@ const playerFactory = function(name) {
         getSymbol,
         setSymbol,
         retryMove,
+        resetPoints,
     }
 }
 
@@ -137,6 +140,21 @@ playerTwoSubmitButton.addEventListener('click', function(e){
 startGameButton.addEventListener('click', function(e){
     startGame(playerOne, playerTwo);
 });
+
+let restartButton = document.getElementById("restart-game");
+
+restartButton.addEventListener('click', function(e){
+    [playerOne, playerTwo].forEach(player => {
+        player.resetPoints();
+    });
+    let playerTwoPointsElement = document.querySelector(".playerTwoPoints");
+    playerTwoPointsElement.textContent = `Player Points: 0`;
+    let playerOnePointsElement = document.querySelector(".playerOnePoints");
+    playerOnePointsElement.textContent = `Player Points: 0`;
+    roundCount = 1;
+    regenerateGameBoard();
+
+})
 
 let playerChoice = function(playerObjects){
     if(Object.keys(playerObjects).length === 1){

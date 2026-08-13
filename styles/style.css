@@ -68,7 +68,7 @@ body {
     background-color: lightgray;
  }
 
- #end-game {
+ #restart-game {
     background-color: lightgray;
  }
 
@@ -76,7 +76,7 @@ body {
    background-color: rgb(130, 252, 0);
  }
 
- #end-game:hover {
+ #restart-game:hover {
    background-color: rgb(255, 71, 25);
  }
 
@@ -84,7 +84,7 @@ body {
    font-family: "Roboto", sans-serif;
  }
 
- #start-game, #end-game {
+ #start-game, #restart-game {
    border: transparent;
    border-radius: 1rem;
    padding: 0.5rem 1.5rem 0.5rem 1.5rem;
